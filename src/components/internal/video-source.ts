@@ -40,10 +40,12 @@ function parseHlsOptions(json: string | undefined): HlsSourceOptions {
 /** Configure the engine once, with its options included in the initial source. */
 export function setVideoSource(element: HTMLElement, src: string, options?: string): void {
 	if (element.localName === 'vimeo-video') {
+		// eslint-disable-next-line ts/no-unsafe-class-instance-assignment -- The custom element registry constructs this element; the types are imported type-only so the module doesn't load the engine for `instanceof`
 		configureVimeoMute(element as VimeoVideoElement)
 	}
 
 	if (element.localName === 'hlsjs-video') {
+		// eslint-disable-next-line ts/no-unsafe-class-instance-assignment -- The custom element registry constructs this element; the types are imported type-only so the module doesn't load the engine for `instanceof`
 		;(element as HlsJsVideoElement).source = { ...parseHlsOptions(options), src }
 	} else if (element.getAttribute('src') !== src) {
 		element.setAttribute('src', src)
