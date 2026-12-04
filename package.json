@@ -84,26 +84,26 @@
 		"@astrojs/check": "^0.9.12",
 		"@kitschpatrol/chagent": "^0.9.0",
 		"@kitschpatrol/shared-config": "^8.15.0",
-		"@kitschpatrol/unplugin-aphex": "^0.2.5",
-		"@kitschpatrol/unplugin-tldraw": "^1.1.5",
+		"@kitschpatrol/unplugin-aphex": "^0.3.0",
+		"@kitschpatrol/unplugin-tldraw": "^1.1.6",
 		"@types/node": "~24.13.6",
 		"@videojs/skills": "github:videojs/skills#66afaeb4508f324b0b554700d52cb6a5a7a5b14c",
 		"@vitest/browser-playwright": "^5.1.2",
-		"astro": "^7.4.13",
+		"astro": "^7.4.14",
 		"bumpp": "^12.3.0",
 		"cheerio": "^1.2.0",
 		"esbuild": "^0.28.2",
 		"happy-dom": "^21.0.4",
 		"modern-web-guidance": "^1.0.3",
-		"playwright": "1.65.1",
+		"playwright": "1.65.2",
 		"sharp": "^0.35.6",
 		"shx": "^0.4.0",
 		"typescript": "~6.0.3",
 		"vitest": "^5.1.2"
 	},
 	"peerDependencies": {
-		"@kitschpatrol/unplugin-aphex": "^0.2.5",
-		"@kitschpatrol/unplugin-tldraw": "^1.1.5",
+		"@kitschpatrol/unplugin-aphex": "^0.3.0",
+		"@kitschpatrol/unplugin-tldraw": "^1.1.6",
 		"astro": "^7.4.12",
 		"sharp": "^0.35.4"
 	},
@@ -118,7 +118,7 @@
 			"optional": true
 		}
 	},
-	"packageManager": "pnpm@12.25.1",
+	"packageManager": "pnpm@12.26.0",
 	"engines": {
 		"node": "^24.16.0 || >=26.3.0"
 	}

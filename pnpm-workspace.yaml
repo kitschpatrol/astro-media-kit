@@ -1,10 +1,9 @@
 allowBuilds:
-  esbuild: true
   puppeteer: true
 ignoreWorkspaceRootCheck: true
 minimumReleaseAgeExclude:
-  - '@kitschpatrol/chagent@0.9.0'
-  - poptab@1.2.4
+  - '@kitschpatrol/aphex@0.2.0'
+  - '@kitschpatrol/unplugin-aphex@0.3.0'
 overrides:
   # These callers use the retained glob/minimatch APIs. Remove when upstream
   # adopts fixes for GHSA-3g3m-2fjr-6pw4 and GHSA-g3hv-75wg-m249.
@@ -31,6 +30,8 @@ permissions:
     skills: true
   '@videojs/skills@https://codeload.github.com/videojs/skills/tar.gz/66afaeb4508f324b0b554700d52cb6a5a7a5b14c':
     skills: true
+  esbuild:
+    build: true
   modern-web-guidance:
     skills: [modern-web-guidance]
 publicHoistPattern:
