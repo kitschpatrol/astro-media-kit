@@ -974,6 +974,8 @@ mediaKit({
 <Image src="~aphex/Vacation/Beach Sunset" alt="Beach sunset" />
 ```
 
+If Aphex can't render a photo, the build fails with an error that names it, rather than retrying through the Photos.app export dialog.
+
 ### Remove originals
 
 Astro deletes a raster original that only its transforms used, and the kit's components keep that detection intact. Two kinds of original still remain in the build output: SVG originals processed with `image.dangerouslyProcessSVG`, whose source path Astro loses when it builds the SVG component, and any original kept by a raw `src` read whose URL never reaches the output. Enable `removeOriginals` to delete those after the build completes:

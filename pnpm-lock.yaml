@@ -239,8 +239,8 @@ importers:
         specifier: ^8.15.0
         version: 8.15.0(@clack/prompts@1.9.0)(@pnpm/logger@1100.0.0)(@types/estree@1.0.11)(@types/node@24.13.6)(@types/unist@3.0.3)(@typescript-eslint/utils@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(jiti@2.7.0)(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(postcss-html@2.0.1(postcss@8.5.34))(remark-parse@11.0.0(supports-color@9.4.0))(stylelint-order@9.0.0(stylelint@18.2.0))(supports-color@9.4.0)(svelte@5.60.0(@typescript-eslint/types@8.74.0))(typescript@6.0.3)(vitest@5.1.2)
       '@kitschpatrol/unplugin-aphex':
-        specifier: ^0.3.0
-        version: 0.3.0(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@9.4.0)(vite@8.4.1(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        specifier: ^0.4.0
+        version: 0.4.0(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@9.4.0)(vite@8.4.1(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       '@kitschpatrol/unplugin-tldraw':
         specifier: ^1.1.6
         version: 1.1.6(esbuild@0.28.2)(rolldown@1.3.4)(vite@8.4.1(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
@@ -1760,8 +1760,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@kitschpatrol/aphex@0.2.0':
-    resolution: {integrity: sha512-T650fl7NqeVOio06AV6byB9u0BrP6CEZd6UXDQpRwYBPwfcHaLnYdM7cTvZiQSsvIXP8b3Dm0d4Os8U2Q/RutA==}
+  '@kitschpatrol/aphex@0.3.0':
+    resolution: {integrity: sha512-M8J07dpY1EgULs+cKMsuM6+uINRY3/8aq113d7kr18sWj2ofPq8OTKBFY1T074Jm8L7Kq36jNURPCYJYh0zw4A==}
     engines: {node: ^24.16.0 || >=26.3.0}
     cpu: [arm64]
     os: [darwin]
@@ -1916,8 +1916,8 @@ packages:
     peerDependencies:
       typescript: ^6.0.0
 
-  '@kitschpatrol/unplugin-aphex@0.3.0':
-    resolution: {integrity: sha512-sy5Owf8nS+VnGtckfKdrlyX3COOlChVr7FdLuOw8mqEuEzq8vvj1XnBLJohkdqlA6oC5fmRmv8vUdRCYF3n4Ug==}
+  '@kitschpatrol/unplugin-aphex@0.4.0':
+    resolution: {integrity: sha512-FyXiUV4RPpHFNdFr+1kOTtI3VmW00DJND6+KjxLfxg/MyomOAsg0gcp5uwi2mIBdY3+RLsun0xq1hxbFVPgKjQ==}
     engines: {node: ^24.16.0 || >=26.3.0}
     cpu: [arm64]
     os: [darwin]
@@ -9493,7 +9493,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@kitschpatrol/aphex@0.2.0(supports-color@9.4.0)':
+  '@kitschpatrol/aphex@0.3.0(supports-color@9.4.0)':
     dependencies:
       '@sindresorhus/is': 8.1.0
       defu: 6.1.7
@@ -10005,9 +10005,9 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@kitschpatrol/unplugin-aphex@0.3.0(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@9.4.0)(vite@8.4.1(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
+  '@kitschpatrol/unplugin-aphex@0.4.0(esbuild@0.28.2)(rolldown@1.3.4)(supports-color@9.4.0)(vite@8.4.1(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
     dependencies:
-      '@kitschpatrol/aphex': 0.2.0(supports-color@9.4.0)
+      '@kitschpatrol/aphex': 0.3.0(supports-color@9.4.0)
       '@types/node': 24.13.6
       defu: 6.1.7
       image-size: 2.3.0

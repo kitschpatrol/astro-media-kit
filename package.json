@@ -84,7 +84,7 @@
 		"@astrojs/check": "^0.9.12",
 		"@kitschpatrol/chagent": "^0.9.0",
 		"@kitschpatrol/shared-config": "^8.15.0",
-		"@kitschpatrol/unplugin-aphex": "^0.3.0",
+		"@kitschpatrol/unplugin-aphex": "^0.4.0",
 		"@kitschpatrol/unplugin-tldraw": "^1.1.6",
 		"@types/node": "~24.13.6",
 		"@videojs/skills": "github:videojs/skills#66afaeb4508f324b0b554700d52cb6a5a7a5b14c",
@@ -102,7 +102,7 @@
 		"vitest": "^5.1.2"
 	},
 	"peerDependencies": {
-		"@kitschpatrol/unplugin-aphex": "^0.3.0",
+		"@kitschpatrol/unplugin-aphex": "^0.4.0",
 		"@kitschpatrol/unplugin-tldraw": "^1.1.6",
 		"astro": "^7.4.12",
 		"sharp": "^0.35.4"
