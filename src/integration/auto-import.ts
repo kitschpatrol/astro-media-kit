@@ -299,11 +299,9 @@ function processComponent(
 		}
 
 		const importPath =
-			target && entry.fromProp !== entry.toProp
-				? attribute.value
-				: entry.transform
-					? entry.transform(attribute.value)
-					: attribute.value
+			entry.transform && (!target || entry.fromProp === entry.toProp)
+				? entry.transform(attribute.value)
+				: attribute.value
 		if (importPath === undefined || !isImportablePath(importPath, directories)) {
 			continue
 		}

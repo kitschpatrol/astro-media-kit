@@ -157,9 +157,8 @@ export class SubjectGesture {
 
 	/** The contact an event moves or lifts, if it is one of this gesture's. */
 	#contactOf(event: PointerEvent): Contact | undefined {
-		return (event.pointerType === 'touch') === this.#isTouch
-			? this.#contacts.get(event.pointerId)
-			: undefined
+		const isTouch = event.pointerType === 'touch'
+		return isTouch === this.#isTouch ? this.#contacts.get(event.pointerId) : undefined
 	}
 
 	readonly #down = (event: PointerEvent) => {

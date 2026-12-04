@@ -3,7 +3,8 @@ allowBuilds:
   puppeteer: true
 ignoreWorkspaceRootCheck: true
 minimumReleaseAgeExclude:
-  - '@kitschpatrol/chagent@0.8.0'
+  - '@kitschpatrol/chagent@0.9.0'
+  - poptab@1.2.4
 overrides:
   # These callers use the retained glob/minimatch APIs. Remove when upstream
   # adopts fixes for GHSA-3g3m-2fjr-6pw4 and GHSA-g3hv-75wg-m249.
