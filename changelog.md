@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [0.12.0] - 2026-12-04
+
+### Changed
+
+- **Breaking:** Switch Apple Photos imports to Aphex’s new export pipeline and require `@kitschpatrol/unplugin-aphex` `^0.4.0`. Remove the Photos.app export-dialog fallback so a failed render stops the build with an error that names the photo.
+
+### Fixed
+
+- Prevent a single trackpad flick from advancing an extra slide when a carousel or lightbox resizes during trackpad momentum.
+
+### Documentation
+
+- Document the Homebrew tools for Apple Photos imports, including ImageMagick and oxipng for the default settings, and explain how failed renders are reported.
+- Refresh the contribution guidance and document how `chagent` maintains the changelog.
+
+### Maintenance
+
+- Raise the minimum versions to Video.js `10.7.1`, `@mux/ts` `16.4.0`, and the optional `@kitschpatrol/unplugin-tldraw` peer `1.1.6`. The Video.js update removes React and `react-compiler-runtime` from its install dependencies ([#4](https://github.com/kitschpatrol/astro-media-kit/pull/4)).
+- Refresh development dependencies including Astro, sharp, Vitest, Playwright, and `chagent`. Adopt shared-config 8.15’s lint rules and remove redundant local overrides.
+- Update pnpm to `12.26.0`, move esbuild and Puppeteer build approvals to `permissions`, and refresh the workspace’s minimum release-age exemptions.
+- Update the GitHub Actions used for CI, automated dependency updates, repository metadata sync, and releases.
+- Add browser regression coverage for trackpad flicks during carousel resize and stabilize the gallery motion, player-control preview, and watermark tests in CI.
+
 ## [0.11.2] - 2026-11-19
 
 ### Fixed
@@ -647,3 +670,4 @@ No notable changes.
 [0.11.0]: https://github.com/kitschpatrol/astro-media-kit/compare/v0.10.1...v0.11.0
 [0.11.1]: https://github.com/kitschpatrol/astro-media-kit/compare/v0.11.0...v0.11.1
 [0.11.2]: https://github.com/kitschpatrol/astro-media-kit/compare/v0.11.1...v0.11.2
+[0.12.0]: https://github.com/kitschpatrol/astro-media-kit/compare/v0.11.2...v0.12.0
