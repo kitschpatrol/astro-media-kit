@@ -1,5 +1,3 @@
-allowBuilds:
-  puppeteer: true
 ignoreWorkspaceRootCheck: true
 minimumReleaseAgeExclude:
   - '@kitschpatrol/aphex@0.3.0'
@@ -34,6 +32,8 @@ permissions:
     build: true
   modern-web-guidance:
     skills: [modern-web-guidance]
+  puppeteer:
+    build: true
 publicHoistPattern:
   - '@kitschpatrol/repo-config'
   - '@kitschpatrol/typescript-config'
