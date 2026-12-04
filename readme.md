@@ -954,6 +954,14 @@ allowBuilds:
   esbuild: true
 ```
 
+Aphex also runs command-line tools from [Homebrew](https://brew.sh). This installs every tool any of its `processOptions` settings can use:
+
+```bash
+brew install imagemagick oxipng webp libavif mozjpeg dssim ffmpeg
+```
+
+ImageMagick and oxipng run with the default settings. The others only run for settings that ask for them, such as WebP, AVIF, or JPEG output, or `logSimilarity`. See [Aphex's tool table](https://github.com/kitschpatrol/aphex#library-installation) for what each one does.
+
 Then enable it, and photos exported from macOS Photos.app can be referenced by album and title:
 
 ```ts
