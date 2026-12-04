@@ -12,5 +12,6 @@ it('keeps the page visible in every captured frame while opening an image beside
 	}
 
 	expect(result.frames).toBeGreaterThan(5)
-	expect(result.opaque).toBe(0)
+	// Each is saved in .vitest/attachments/paint
+	expect(result.opaque).toEqual([])
 })
