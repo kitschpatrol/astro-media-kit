@@ -2,6 +2,7 @@ ignoreWorkspaceRootCheck: true
 minimumReleaseAgeExclude:
   - '@kitschpatrol/aphex@0.3.0'
   - '@kitschpatrol/unplugin-aphex@0.4.0'
+  - astro-mdx-kit@0.8.1
 overrides:
   # These callers use the retained glob/minimatch APIs. Remove when upstream
   # adopts fixes for GHSA-3g3m-2fjr-6pw4 and GHSA-g3hv-75wg-m249.

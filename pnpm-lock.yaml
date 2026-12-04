@@ -305,8 +305,8 @@ importers:
         specifier: ^7.4.14
         version: 7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@9.4.0))(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
       astro-mdx-kit:
-        specifier: ~0.8.0
-        version: 0.8.0(@types/unist@3.0.3)(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@9.4.0))(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(remark-parse@11.0.0(supports-color@9.4.0))(supports-color@9.4.0)
+        specifier: ~0.8.1
+        version: 0.8.1(@types/unist@3.0.3)(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@9.4.0))(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(remark-parse@11.0.0(supports-color@9.4.0))(supports-color@9.4.0)
       astro-media-kit:
         specifier: link:..
         version: link:..
@@ -338,8 +338,8 @@ importers:
         specifier: ^7.4.14
         version: 7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@9.4.0))(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
       astro-mdx-kit:
-        specifier: ~0.8.0
-        version: 0.8.0(@types/unist@3.0.3)(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@9.4.0))(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(remark-parse@11.0.0(supports-color@9.4.0))(supports-color@9.4.0)
+        specifier: ~0.8.1
+        version: 0.8.1(@types/unist@3.0.3)(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@9.4.0))(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(remark-parse@11.0.0(supports-color@9.4.0))(supports-color@9.4.0)
       astro-media-kit:
         specifier: link:..
         version: link:..
@@ -3693,8 +3693,8 @@ packages:
     peerDependencies:
       astro: ^4.0.0-beta || ^5.0.0-beta || ^3.3.0 || ^6.0.0-beta || ^7.0.0
 
-  astro-mdx-kit@0.8.0:
-    resolution: {integrity: sha512-lgixDntJXPKTCWxRvTPYt8020Y3FRECvChDSZRVZYnMQ4yiuvFEIaITvV91Rk/ptWSHckMTF8ev07KM+RjKWzw==}
+  astro-mdx-kit@0.8.1:
+    resolution: {integrity: sha512-KrjxmJNG/e8EmO2+Dc/9eLLXyAw7z2q57sNouS63H7j02WlfyOiojKYsC2GijsyydXMOh0p6sokg3NIaxC8fhA==}
     engines: {node: ^24.16.0 || >=26.3.0}
     peerDependencies:
       astro: ^7.4.7
@@ -11566,7 +11566,7 @@ snapshots:
       rehype-expressive-code: 0.44.4
       url-extras: 0.1.0
 
-  astro-mdx-kit@0.8.0(@types/unist@3.0.3)(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@9.4.0))(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(remark-parse@11.0.0(supports-color@9.4.0))(supports-color@9.4.0):
+  astro-mdx-kit@0.8.1(@types/unist@3.0.3)(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@9.4.0))(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(remark-parse@11.0.0(supports-color@9.4.0))(supports-color@9.4.0):
     dependencies:
       '@astrojs/markdown-remark': 7.3.10(supports-color@9.4.0)
       '@astrojs/markdown-satteri': 0.4.10
