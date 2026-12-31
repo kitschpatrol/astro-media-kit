@@ -67,7 +67,10 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
         run: pnpm run lint
 
+      # Stalled tests fail here, before the job's own limit cancels it and skips
+      # the upload below. macOS takes about 31 minutes.
       - name: Test
+        timeout-minutes: 40
         run: pnpm run test
 
       - name: Upload test attachments
