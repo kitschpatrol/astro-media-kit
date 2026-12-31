@@ -3,6 +3,7 @@ import { cp, mkdir, mkdtemp, realpath, rm, symlink, writeFile } from 'node:fs/pr
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import ts from 'typescript'
 import { afterAll, beforeAll, describe, expect, expectTypeOf, it } from 'vitest'
 import type { AphexConfig, MediaKitConfig, TldrawConfig } from '../src/index'
 import manifest from '../package.json' with { type: 'json' }
@@ -52,6 +53,26 @@ async function buildConsumer(root: string, config: MediaKitConfig): Promise<void
 		].join('\n'),
 	)
 	await build({ logLevel: 'silent', root })
+}
+
+/**
+ * Type checks a module of a consumer project, with the types Astro wrote for
+ * it.
+ */
+async function checkConsumerModule(root: string, content: string): Promise<string[]> {
+	const module = path.join(root, 'src', 'module.ts')
+	await writeFile(module, content)
+	const program = ts.createProgram([path.join(root, '.astro', 'types.d.ts'), module], {
+		module: ts.ModuleKind.ESNext,
+		moduleResolution: ts.ModuleResolutionKind.Bundler,
+		noEmit: true,
+		skipLibCheck: true,
+		strict: true,
+		types: [],
+	})
+	return program
+		.getSemanticDiagnostics(program.getSourceFile(module))
+		.map(({ messageText }) => ts.flattenDiagnosticMessageText(messageText, '\n'))
 }
 
 describe('importOptionalVitePlugin', () => {
@@ -113,6 +134,33 @@ describe('mediaKit() in a project without its optional peers', () => {
 		await expect(buildConsumer(withTldraw, { aphex: true, tldraw: true })).rejects.toThrow(
 			'The mediaKit() "aphex" option needs @kitschpatrol/unplugin-aphex, which is not installed.',
 		)
+	})
+})
+
+describe('mediaKit() in a project with its optional peers', () => {
+	let root: string
+
+	beforeAll(async () => {
+		const parent = await realpath(await mkdtemp(path.join(tmpdir(), 'astro-media-kit-types-')))
+		root = await createConsumer(parent, [
+			'@kitschpatrol/unplugin-aphex',
+			'@kitschpatrol/unplugin-tldraw',
+		])
+	})
+
+	afterAll(async () => {
+		await rm(path.dirname(root), { force: true, recursive: true })
+	})
+
+	it('types the imports that the options add', async () => {
+		await buildConsumer(root, {
+			aphex: { cacheDirectory: path.join(root, 'aphex-cache') },
+			tldraw: true,
+		})
+		const imports = `import photo from '~aphex/Album/Photo'
+			import sketch from './sketch.tldr'
+			export const images = [photo, sketch]`
+		await expect(checkConsumerModule(root, imports)).resolves.toEqual([])
 	})
 })
 
