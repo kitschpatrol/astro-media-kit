@@ -947,14 +947,7 @@ Enable Apple Photos `~aphex/` import support via [`unplugin-aphex`](https://gith
 pnpm add @kitschpatrol/unplugin-aphex
 ```
 
-Its dependencies include esbuild, whose install script pnpm also waits to have approved:
-
-```yaml
-allowBuilds:
-  esbuild: true
-```
-
-Aphex also runs command-line tools from [Homebrew](https://brew.sh). This installs every tool any of its `processOptions` settings can use:
+Aphex runs command-line tools from [Homebrew](https://brew.sh). This installs every tool any of its `processOptions` settings can use:
 
 ```bash
 brew install imagemagick oxipng webp libavif mozjpeg dssim ffmpeg
