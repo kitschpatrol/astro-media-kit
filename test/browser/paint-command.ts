@@ -1,6 +1,11 @@
 import { defineBrowserCommand } from '@vitest/browser-playwright'
 import { Buffer } from 'node:buffer'
+import { mkdir, writeFile } from 'node:fs/promises'
+import path from 'node:path'
 import sharp from 'sharp'
+
+/** Where opaque frames are saved, beside the failure screenshots CI keeps. */
+const attachments = '.vitest/attachments/paint'
 
 /** Capture compositor frames: ordinary screenshots miss a brief opaque paint. */
 export const lightboxPaint = defineBrowserCommand(async (context) => {
@@ -29,9 +34,12 @@ export const lightboxPaint = defineBrowserCommand(async (context) => {
 		const opener = page.locator('#first .amk-zoom').first()
 		await opener.scrollIntoViewIfNeeded()
 		const session = await page.context().newCDPSession(page)
-		const images: Uint8Array[] = []
+		// When each frame was painted: as the viewer opened, while open, or closing
+		type Phase = 'closing' | 'open' | 'opening'
+		const images: Array<{ data: Uint8Array; phase: Phase }> = []
+		let phase: Phase = 'opening'
 		session.on('Page.screencastFrame', (event) => {
-			images.push(Buffer.from(event.data, 'base64'))
+			images.push({ data: Buffer.from(event.data, 'base64'), phase })
 			void session.send('Page.screencastFrameAck', { sessionId: event.sessionId })
 		})
 		await session.send('Page.startScreencast', { everyNthFrame: 1, format: 'png' })
@@ -39,13 +47,15 @@ export const lightboxPaint = defineBrowserCommand(async (context) => {
 		await page.waitForFunction(
 			() => document.querySelector('#video .amk-zoom[data-lifted]') !== null,
 		)
+		phase = 'open'
 		// Include paints after the neighbor has moved and its styles have settled.
 		await page.waitForTimeout(200)
+		phase = 'closing'
 		await page.keyboard.press('Escape')
 		await page.locator('dialog[open]').waitFor({ state: 'hidden' })
 		await session.send('Page.stopScreencast')
-		let opaque = 0
-		for (const data of images) {
+		const opaque: string[] = []
+		for (const [index, { data, phase: paintedIn }] of images.entries()) {
 			const { width } = await sharp(data).metadata()
 			const scale = width / 1280
 			const crop = await sharp(data)
@@ -59,9 +69,14 @@ export const lightboxPaint = defineBrowserCommand(async (context) => {
 				.toBuffer()
 			const statistics = await sharp(crop).stats()
 			const red = statistics.channels[0]!
-			if (red.max - red.min < 2) {
-				opaque++
+			if (red.max - red.min >= 2) {
+				continue
 			}
+
+			const name = `frame ${String(index)} of ${String(images.length)}, ${paintedIn}`
+			opaque.push(name)
+			await mkdir(attachments, { recursive: true })
+			await writeFile(path.join(attachments, `${name}.png`), data)
 		}
 
 		return { frames: images.length, opaque }
