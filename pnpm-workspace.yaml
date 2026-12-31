@@ -1,4 +1,7 @@
 ignoreWorkspaceRootCheck: true
+minimumReleaseAgeExclude:
+  - '@kitschpatrol/aphex@0.3.2'
+  - '@kitschpatrol/unplugin-aphex@0.5.0'
 overrides:
   # Starlight 0.43 still depends on markdown-satteri 0.4. Remove once it takes 0.5.
   # https://github.com/withastro/starlight/issues/4487
