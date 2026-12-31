@@ -1,25 +1,22 @@
+import type { ResolvedVideoInfo } from '@oscnord/get-video-resolution'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getVideoInfo } from '../src/components/utils/video'
 
 const { getVideoResolution } = vi.hoisted(() => ({
-	getVideoResolution: vi.fn<
-		(
-			source: string,
-			options?: { signal?: AbortSignal },
-		) => Promise<{
-			audioTracks?: Array<{ codec?: string }>
-			codec?: string
-			duration?: number
-			height: number
-			rotation?: number
-			width: number
-		}>
-	>(),
+	getVideoResolution:
+		vi.fn<(source: string, options?: { signal?: AbortSignal }) => Promise<ResolvedVideoInfo>>(),
 }))
 
 vi.mock('@oscnord/get-video-resolution', () => ({ getVideoResolution }))
 
 const noop = (): void => undefined
+
+const probed: ResolvedVideoInfo = {
+	displayHeight: 720,
+	displayWidth: 1280,
+	height: 720,
+	width: 1280,
+}
 
 const localOnlyConfig = {
 	bunny: { apiAccessKey: '', hostname: '', libraryId: '' },
@@ -81,7 +78,7 @@ describe('direct media probes', () => {
 	})
 
 	it('gives a remote probe the shared request timeout', async () => {
-		getVideoResolution.mockResolvedValue({ duration: 3, height: 720, width: 1280 })
+		getVideoResolution.mockResolvedValue({ ...probed, duration: 3 })
 		const info = await getVideoInfo('https://cdn.example/clip.mp4', 'local', localOnlyConfig)
 		const [source, options] = getVideoResolution.mock.calls[0]!
 		expect(source).toBe('https://cdn.example/clip.mp4')
@@ -91,18 +88,14 @@ describe('direct media probes', () => {
 		expect(info.duration).toBe(3)
 	})
 
-	it.for([90, 270])('turns a clip stored on its side by %i degrees upright', async (rotation) => {
-		getVideoResolution.mockResolvedValue({ height: 1080, rotation, width: 1920 })
-		const info = await getVideoInfo('https://cdn.example/portrait.mov', 'local', localOnlyConfig)
-		expect(info.width).toBe(1080)
-		expect(info.height).toBe(1920)
-	})
-
-	it.for([0, 180])('keeps the stored frame of a clip rotated by %i degrees', async (rotation) => {
-		getVideoResolution.mockResolvedValue({ height: 1080, rotation, width: 1920 })
-		const info = await getVideoInfo('https://cdn.example/landscape.mov', 'local', localOnlyConfig)
-		expect(info.width).toBe(1920)
-		expect(info.height).toBe(1080)
+	it.for([
+		['on its side', { displayHeight: 1920, displayWidth: 1080, height: 1080, width: 1920 }],
+		['in narrow pixels', { displayHeight: 1080, displayWidth: 1920, height: 1080, width: 1440 }],
+	] as const)('reads the size a clip stored %s is shown at', async ([, probe]) => {
+		getVideoResolution.mockResolvedValue(probe)
+		const info = await getVideoInfo('https://cdn.example/clip.mov', 'local', localOnlyConfig)
+		expect(info.width).toBe(probe.displayWidth)
+		expect(info.height).toBe(probe.displayHeight)
 	})
 
 	it('reports a failed remote probe, and stays quiet about a missing local file', async () => {
@@ -123,33 +116,31 @@ describe('direct media probes', () => {
 
 	it('finds sound in the audio tracks a file holds, and none where it holds none', async () => {
 		getVideoResolution.mockResolvedValueOnce({
+			...probed,
 			audioTracks: [{ codec: 'mp4a.40.2' }],
 			codec: 'avc1.64001f',
-			height: 720,
-			width: 1280,
 		})
 		const sound = await getVideoInfo('https://cdn.example/sound.mp4', 'local', localOnlyConfig)
 		expect(sound.hasAudio).toBe(true)
 
 		// A file's probe reads its whole track list, codecs or not
-		getVideoResolution.mockResolvedValueOnce({ width: 1280, height: 720 })
+		getVideoResolution.mockResolvedValueOnce(probed)
 		const silent = await getVideoInfo('https://cdn.example/silent.mp4', 'local', localOnlyConfig)
 		expect(silent.hasAudio).toBe(false)
 	})
 
 	it('reads no sound from a manifest only where its variants declare their codecs', async () => {
-		getVideoResolution.mockResolvedValueOnce({ codec: 'avc1.64001f', height: 720, width: 1280 })
+		getVideoResolution.mockResolvedValueOnce({ ...probed, codec: 'avc1.64001f' })
 		const silent = await getVideoInfo('https://cdn.example/silent.m3u8', 'local', localOnlyConfig)
 		expect(silent.hasAudio).toBe(false)
 
-		getVideoResolution.mockResolvedValueOnce({ width: 1280, height: 720 })
+		getVideoResolution.mockResolvedValueOnce(probed)
 		const unknown = await getVideoInfo('https://cdn.example/bare.m3u8', 'local', localOnlyConfig)
 		expect(unknown.hasAudio).toBeUndefined()
 
 		getVideoResolution.mockResolvedValueOnce({
+			...probed,
 			audioTracks: [{ codec: 'mp4a.40.2' }],
-			height: 720,
-			width: 1280,
 		})
 		const sound = await getVideoInfo('https://cdn.example/sound.m3u8', 'local', localOnlyConfig)
 		expect(sound.hasAudio).toBe(true)
@@ -169,7 +160,7 @@ describe('direct media probes', () => {
 		'reads whether a %s video has sound from its manifest',
 		async ([service, id, manifest]) => {
 			stubServiceApis()
-			getVideoResolution.mockResolvedValue({ codec: 'avc1.64001f', height: 720, width: 1280 })
+			getVideoResolution.mockResolvedValue({ ...probed, codec: 'avc1.64001f' })
 			const info = await getVideoInfo(id, service, serviceConfig)
 			expect(getVideoResolution).toHaveBeenCalledOnce()
 			const [source, options] = getVideoResolution.mock.calls[0]!
