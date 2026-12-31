@@ -56,8 +56,7 @@ export type Props = Omit<LocalImageProps, 'format' | 'height' | 'src' | 'width'>
 		/**
 		 * Astro's compositing background, also applied as a CSS background. When
 		 * `backgroundDark` is supplied, transparent output formats keep their
-		 * transparency so CSS can switch colors; JPEG still uses pixel
-		 * compositing.
+		 * transparency so CSS can switch colors; JPEG still uses pixel compositing.
 		 *
 		 * Astro `<Image>` built-in, extended with CSS background styling.
 		 *
@@ -66,8 +65,8 @@ export type Props = Omit<LocalImageProps, 'format' | 'height' | 'src' | 'width'>
 		 */
 		background?: string | undefined
 		/**
-		 * Dark mode background color override. Used in conjunction with
-		 * `background`; rendered via `light-dark()` so a single `<img>` responds to
+		 * Dark mode background color override. Used in conjunction with `background`;
+		 * rendered via `light-dark()` so a single `<img>` responds to
 		 * `prefers-color-scheme`.
 		 *
 		 * Media-kit addition.
@@ -112,8 +111,8 @@ export type Props = Omit<LocalImageProps, 'format' | 'height' | 'src' | 'width'>
 		/**
 		 * Probe the source at build time to determine its intrinsic dimensions.
 		 * Required for remote sources without explicit `width` + `height` —
-		 * `getImage()` throws otherwise. No-op for local sources, which already
-		 * carry dimensions on the `ImageMetadata` object.
+		 * `getImage()` throws otherwise. No-op for local sources, which already carry
+		 * dimensions on the `ImageMetadata` object.
 		 *
 		 * Astro `<Image>` built-in (widened by media-kit).
 		 *
@@ -121,8 +120,8 @@ export type Props = Omit<LocalImageProps, 'format' | 'height' | 'src' | 'width'>
 		 */
 		inferSize?: boolean
 		/**
-		 * Astro image metadata, an import promise, or a public/remote image URL.
-		 * Also accepts `{ dark, light }` metadata pairs (only `.light` is used; use
+		 * Astro image metadata, an import promise, or a public/remote image URL. Also
+		 * accepts `{ dark, light }` metadata pairs (only `.light` is used; use
 		 * `<Picture>` for dark-mode image sources). Any other string is a path on
 		 * disk, which only the integration's auto-import transform resolves.
 		 *
@@ -256,9 +255,9 @@ warnZoomWithoutAlt('Image', imageMetadataSrc, alt ?? undefined, zoom)
 warnWidthsWithoutSizes(
 	imageMetadataSrc,
 	{
-		densities: imageProps.densities ?? undefined,
+		densities: imageProps.densities,
 		sizes: imageProps.sizes ?? undefined,
-		widths: imageProps.widths ?? undefined,
+		widths: imageProps.widths,
 	},
 	useResponsive,
 	'Image',

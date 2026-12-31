@@ -119,7 +119,10 @@ export function unwrapImageMetadata(src: ImageMetadata | ImageMetadataLike): Ima
 		)
 	}
 
-	if (typeof src === 'object') {
+	// Astro types an SVG component as plain metadata, so checking `src` itself
+	// would leave TypeScript with `never` for the function it is at runtime
+	const source: unknown = src
+	if (typeof source === 'object') {
 		return src
 	}
 

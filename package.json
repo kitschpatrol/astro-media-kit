@@ -67,34 +67,34 @@
 		"test": "vitest run"
 	},
 	"dependencies": {
-		"@astrojs/compiler-rs": "^0.5.3",
-		"@mux/ts": "^16.4.0",
-		"@oscnord/get-video-resolution": "^2.5.0",
+		"@astrojs/compiler-rs": "^0.6.0",
+		"@mux/ts": "^16.8.0",
+		"@oscnord/get-video-resolution": "^2.6.2",
 		"@sindresorhus/is": "^8.1.0",
-		"@videojs/hlsjs-video": "^10.7.1",
-		"@videojs/html": "^10.7.1",
-		"@videojs/vimeo-video": "^10.7.1",
-		"@videojs/youtube-video": "^10.7.1",
-		"exiftool-vendored": "^39.4.0",
+		"@videojs/hlsjs-video": "^10.10.0",
+		"@videojs/html": "^10.10.0",
+		"@videojs/vimeo-video": "^10.10.0",
+		"@videojs/youtube-video": "^10.10.0",
+		"exiftool-vendored": "^39.6.0",
 		"linkedom": "^0.18.15",
 		"mrmime": "^2.0.1",
 		"pretty-bytes": "^7.2.0"
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
-		"@kitschpatrol/chagent": "^0.9.0",
-		"@kitschpatrol/shared-config": "^8.15.0",
+		"@kitschpatrol/chagent": "^0.11.0",
+		"@kitschpatrol/shared-config": "^8.16.0",
 		"@kitschpatrol/unplugin-aphex": "^0.4.0",
 		"@kitschpatrol/unplugin-tldraw": "^1.1.6",
 		"@types/node": "~24.13.6",
 		"@videojs/skills": "github:videojs/skills#66afaeb4508f324b0b554700d52cb6a5a7a5b14c",
 		"@vitest/browser-playwright": "^5.1.2",
-		"astro": "^7.4.14",
+		"astro": "^7.5.5",
 		"bumpp": "^12.3.0",
 		"cheerio": "^1.2.0",
 		"esbuild": "^0.28.2",
 		"happy-dom": "^21.0.4",
-		"modern-web-guidance": "^1.0.3",
+		"modern-web-guidance": "^1.0.5",
 		"playwright": "1.65.2",
 		"sharp": "^0.35.6",
 		"shx": "^0.4.0",
@@ -118,7 +118,7 @@
 			"optional": true
 		}
 	},
-	"packageManager": "pnpm@12.26.0",
+	"packageManager": "pnpm@12.31.0",
 	"engines": {
 		"node": "^24.16.0 || >=26.3.0"
 	}

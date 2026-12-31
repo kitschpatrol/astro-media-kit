@@ -9,8 +9,8 @@ export const opaqueFormats = new Set(['jpeg', 'jpg'])
  * background colors and formats. Returns `true` when `backgroundDark` differs
  * from `background` and either:
  *
- * - `isSelector` is `true` (selector-mode dark mode needs a second `<picture>` to
- *   carry the dark `background-color` inline style — CSS `light-dark()` only
+ * - `isSelector` is `true` (selector-mode dark mode needs a second `<picture>`
+ *   to carry the dark `background-color` inline style — CSS `light-dark()` only
  *   responds to `prefers-color-scheme`, not custom selectors); or
  * - At least one output format is opaque, so the background must be composited
  *   into the pixels.

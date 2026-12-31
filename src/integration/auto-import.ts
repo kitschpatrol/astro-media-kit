@@ -11,11 +11,11 @@ import { isVideoSource } from '../components/utils/video'
  * A single auto-import entry describing how a prop value should be imported as
  * an ESM module.
  *
- * - `string` — The prop name to import (e.g. `'src'`). Replaces the string value
- *   in-place.
+ * - `string` — The prop name to import (e.g. `'src'`). Replaces the string
+ *   value in-place.
  * - `{ from, to }` — Read from `from` prop, import it, set on `to` prop.
- * - `{ from, to, transform }` — Like above, but transform the path first. Return
- *   `undefined` from `transform` to skip the derived import.
+ * - `{ from, to, transform }` — Like above, but transform the path first.
+ *   Return `undefined` from `transform` to skip the derived import.
  * - `{ from, to, shouldImport }` — Like `{ from, to }`, but leave values that
  *   `shouldImport` declines as they are.
  */
@@ -24,14 +24,14 @@ export type AutoImportEntry =
 	| {
 			from: string
 			/**
-			 * Whether a string value should be imported at all. Every importable path
-			 * is, by default.
+			 * Whether a string value should be imported at all. Every importable path is,
+			 * by default.
 			 */
 			shouldImport?: (path: string) => boolean
 			to: string
 			/**
-			 * Transform the import path before generating the import. Return
-			 * `undefined` to skip.
+			 * Transform the import path before generating the import. Return `undefined`
+			 * to skip.
 			 */
 			transform?: (path: string) => string | undefined
 	  }

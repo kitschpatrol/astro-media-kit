@@ -1,16 +1,19 @@
 ignoreWorkspaceRootCheck: true
-minimumReleaseAgeExclude:
-  - '@kitschpatrol/aphex@0.3.0'
-  - '@kitschpatrol/unplugin-aphex@0.4.0'
-  - astro-mdx-kit@0.8.1
 overrides:
-  # These callers use the retained glob/minimatch APIs. Remove when upstream
-  # adopts fixes for GHSA-3g3m-2fjr-6pw4 and GHSA-g3hv-75wg-m249.
-  '@npmcli/map-workspaces@3>glob': ^14.0.6
-  '@npmcli/map-workspaces@3>minimatch': ^11.0.8
-  '@npmcli/package-json@5>glob': ^14.0.6
-  '@typescript-eslint/typescript-estree@8>minimatch': ^11.0.8
-  'unified-engine@11>glob': ^14.0.6
+  # Starlight 0.43 still depends on markdown-satteri 0.4. Remove once it takes 0.5.
+  # https://github.com/withastro/starlight/issues/4487
+  '@astrojs/mdx@8>@astrojs/markdown-satteri:peer': ^0.4.10 || ^0.5.0
+  # These callers use glob's promise API. Remove each override when the caller upgrades from glob 10.
+  '@npmcli/map-workspaces@3>glob@10': ^15.0.0
+  # Remove when the caller upgrades from minimatch 9, which has GHSA-c859-jr93-m5j4 and GHSA-g3hv-75wg-m249.
+  '@npmcli/map-workspaces@3>minimatch@9': ^11.0.25
+  '@npmcli/package-json@5>glob@10': ^15.0.0
+  # Remove once the installed version declares ESLint 10 support.
+  # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/issues/1075
+  # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081
+  eslint-plugin-jsx-a11y@6>eslint:peer: ^10.0.0
+  # unified-engine 11 uses hasMagic() and the promise returned by glob(). Remove when v11 leaves the tree.
+  'unified-engine@11>glob@10': ^15.0.0
 packages:
   - .
   - playground
@@ -18,12 +21,6 @@ packages:
   - test/parity/fixtures/core-image
   - test/parity/fixtures/picture-darkmode
   - test/parity/fixtures/theme
-peerDependencyRules:
-  allowedVersions:
-    # Remove once the installed version declares ESLint 10 support.
-    # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/issues/1075
-    # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081
-    eslint-plugin-jsx-a11y@6>eslint: ^10.0.0
 permissions:
   '@kitschpatrol/shared-config':
     skills: true

@@ -66,8 +66,7 @@ export type Props = Omit<LocalImageProps, 'height' | 'src' | 'width'> &
 		/**
 		 * Astro's compositing background, also applied as a CSS background. When
 		 * `backgroundDark` is supplied, transparent output formats keep their
-		 * transparency so CSS can switch colors; JPEG still uses pixel
-		 * compositing.
+		 * transparency so CSS can switch colors; JPEG still uses pixel compositing.
 		 *
 		 * Astro `<Picture>` built-in, extended with CSS background styling.
 		 *
@@ -76,12 +75,12 @@ export type Props = Omit<LocalImageProps, 'height' | 'src' | 'width'> &
 		 */
 		background?: string | undefined
 		/**
-		 * Dark mode background color override. Used in conjunction with
-		 * `background`. In media mode (`darkMode: 'media'`) it's rendered via CSS
-		 * `light-dark()` so a single `<img>` responds to `prefers-color-scheme`. In
-		 * selector mode (`darkMode` set to a CSS selector) the component emits a
-		 * second `<picture>` carrying the dark background-color inline, since
-		 * `light-dark()` can't toggle on a custom selector.
+		 * Dark mode background color override. Used in conjunction with `background`.
+		 * In media mode (`darkMode: 'media'`) it's rendered via CSS `light-dark()` so
+		 * a single `<img>` responds to `prefers-color-scheme`. In selector mode
+		 * (`darkMode` set to a CSS selector) the component emits a second `<picture>`
+		 * carrying the dark background-color inline, since `light-dark()` can't
+		 * toggle on a custom selector.
 		 *
 		 * Media-kit addition.
 		 *
@@ -108,8 +107,8 @@ export type Props = Omit<LocalImageProps, 'height' | 'src' | 'width'> &
 		 * - Any other string: a CSS selector (e.g. `"[data-theme='dark']"`,
 		 *   `".dark"`) that triggers dark mode. Renders two `<picture>` elements
 		 *   toggled via injected CSS. Use this for frameworks like Starlight
-		 *   (`[data-theme='dark']`) or Tailwind (`.dark`) that control dark mode
-		 *   via a class or attribute rather than the OS preference.
+		 *   (`[data-theme='dark']`) or Tailwind (`.dark`) that control dark mode via
+		 *   a class or attribute rather than the OS preference.
 		 *
 		 * Media-kit addition.
 		 *
@@ -132,11 +131,11 @@ export type Props = Omit<LocalImageProps, 'height' | 'src' | 'width'> &
 		/**
 		 * Output formats for `<source>` elements. One `<source>` is emitted per
 		 * format, in order. Astro's built-in accepts an `ImageOutputFormat[]` only;
-		 * media-kit widens it to also accept a partial `FormatsRules` object
-		 * mapping input formats to output-format lists (merged on top of a rule set
-		 * matching Astro's defaults). An empty array entry (`{ svg: [] }`) skips
-		 * preferred sources; the `<img>` carries the light fallback, and a dark
-		 * fallback `<source>` is still emitted when needed for theme switching.
+		 * media-kit widens it to also accept a partial `FormatsRules` object mapping
+		 * input formats to output-format lists (merged on top of a rule set matching
+		 * Astro's defaults). An empty array entry (`{ svg: [] }`) skips preferred
+		 * sources; the `<img>` carries the light fallback, and a dark fallback
+		 * `<source>` is still emitted when needed for theme switching.
 		 *
 		 * Astro `<Picture>` built-in (widened by media-kit).
 		 *
@@ -159,8 +158,8 @@ export type Props = Omit<LocalImageProps, 'height' | 'src' | 'width'> &
 		/**
 		 * Probe the source at build time to determine its intrinsic dimensions.
 		 * Required for remote sources without explicit `width` + `height` —
-		 * `getImage()` throws otherwise. No-op for local sources, which already
-		 * carry dimensions on the `ImageMetadata` object.
+		 * `getImage()` throws otherwise. No-op for local sources, which already carry
+		 * dimensions on the `ImageMetadata` object.
 		 *
 		 * Astro `<Picture>` built-in (widened by media-kit).
 		 *
@@ -177,9 +176,9 @@ export type Props = Omit<LocalImageProps, 'height' | 'src' | 'width'> &
 		 */
 		pictureAttributes?: HTMLAttributes<'picture'> | undefined
 		/**
-		 * Astro image metadata, an import promise, or a public/remote image URL.
-		 * Also accepts `{ dark, light }` metadata pairs. Any other string is a path
-		 * on disk, which only the integration's auto-import transform resolves.
+		 * Astro image metadata, an import promise, or a public/remote image URL. Also
+		 * accepts `{ dark, light }` metadata pairs. Any other string is a path on
+		 * disk, which only the integration's auto-import transform resolves.
 		 *
 		 * Astro `<Picture>` built-in (widened by media-kit).
 		 *
@@ -187,9 +186,9 @@ export type Props = Omit<LocalImageProps, 'height' | 'src' | 'width'> &
 		 */
 		src: DarkLightImageMetadata | ImageMetadataLike | LocalImageProps['src'] | string
 		/**
-		 * Dark mode image variant. Rendered via `prefers-color-scheme` media query
-		 * on `<source>`. Pass `false` to disable auto dark mode generation from a
-		 * `{ dark, light }` `src` pair.
+		 * Dark mode image variant. Rendered via `prefers-color-scheme` media query on
+		 * `<source>`. Pass `false` to disable auto dark mode generation from a `{
+		 * dark, light }` `src` pair.
 		 *
 		 * Media-kit addition.
 		 *
@@ -493,9 +492,9 @@ warnZoomWithoutAlt('Picture', lightSrcLabel, alt ?? undefined, zoom)
 warnWidthsWithoutSizes(
 	lightSrcLabel,
 	{
-		densities: imageProps.densities ?? undefined,
+		densities: imageProps.densities,
 		sizes: imageProps.sizes ?? undefined,
-		widths: imageProps.widths ?? undefined,
+		widths: imageProps.widths,
 	},
 	useResponsive,
 	'Picture',

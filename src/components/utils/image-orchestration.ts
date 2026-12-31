@@ -298,8 +298,8 @@ function ruleFor<T>(rules: Record<FallbackKey, T>, source: ImageMetadata | strin
  *
  * - `string` (`ImageOutputFormat`) — forces that format for every source,
  *   matching Astro's built-in `fallbackFormat` semantics.
- * - `FormatRules` object — merged on top of `DEFAULT_FALLBACK_RULES`, then looked
- *   up by the source's input format (or `'unknown'` for URLs).
+ * - `FormatRules` object — merged on top of `DEFAULT_FALLBACK_RULES`, then
+ *   looked up by the source's input format (or `'unknown'` for URLs).
  * - `undefined` — same as passing an empty object: falls through to
  *   `DEFAULT_FALLBACK_RULES`, which mirrors Astro's per-format behavior.
  */
@@ -322,8 +322,9 @@ export function pickFallbackFormat(
  * - `string` (`ImageOutputFormat`) — forces that format for every source,
  *   matching Astro's built-in `format` semantics (the value is forwarded to the
  *   image service as-is).
- * - `FormatRules` object — merged on top of `DEFAULT_IMAGE_OUTPUT_FORMAT_RULES`,
- *   then looked up by the source's input format (or `'unknown'` for URLs).
+ * - `FormatRules` object — merged on top of
+ *   `DEFAULT_IMAGE_OUTPUT_FORMAT_RULES`, then looked up by the source's input
+ *   format (or `'unknown'` for URLs).
  * - `undefined` — falls through to `DEFAULT_IMAGE_OUTPUT_FORMAT_RULES`, which
  *   mirrors Astro's `baseService` default (SVG → SVG, everything else → WebP).
  */
@@ -345,8 +346,8 @@ export function pickImageFormat(
  *
  * - `ImageOutputFormat[]` — forces that list for every source, matching Astro's
  *   built-in `formats` semantics.
- * - `FormatsRules` object — merged on top of `DEFAULT_FORMATS_RULES`, then looked
- *   up by the source's input format (or `'unknown'` for URLs).
+ * - `FormatsRules` object — merged on top of `DEFAULT_FORMATS_RULES`, then
+ *   looked up by the source's input format (or `'unknown'` for URLs).
  * - `undefined` — same as passing an empty object: falls through to
  *   `DEFAULT_FORMATS_RULES`, which mirrors Astro's `['webp']` default for every
  *   input.
@@ -539,7 +540,7 @@ export function warnWidthsWithoutSizes(
 		return
 	}
 
-	const hasDensities = props.densities !== undefined && props.densities.length > 0
+	const hasDensities = (props.densities?.length ?? 0) > 0
 	const hasSizes = props.sizes !== undefined && props.sizes.length > 0
 	if (hasDensities || hasSizes || useResponsive) {
 		return

@@ -84,7 +84,7 @@ it.each(['media-audio-first', 'media-video-first'])(
 					{ timeout: 5000 },
 				)
 				.toBe('Play')
-			const root: Document = frame.contentDocument!
+			const root = frame.contentDocument!
 			expect(root.documentElement.dataset.firstHasSeek).toBe(String(route === 'media-audio-first'))
 			expect(root.documentElement.dataset.firstHasFullscreen).toBe(
 				String(route === 'media-video-first'),

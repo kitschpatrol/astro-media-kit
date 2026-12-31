@@ -20,10 +20,10 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
-		"@astrojs/mdx": "^8.1.6",
-		"@astrojs/node": "^11.1.15",
+		"@astrojs/mdx": "^8.2.1",
+		"@astrojs/node": "^11.2.3",
 		"@types/node": "~24.13.6",
-		"astro": "^7.4.14",
+		"astro": "^7.5.5",
 		"astro-mdx-kit": "~0.8.1",
 		"astro-media-kit": "link:..",
 		"poptab": "^1.2.4",

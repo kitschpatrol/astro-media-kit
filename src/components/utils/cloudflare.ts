@@ -1,4 +1,4 @@
-/* eslint-disable ts/no-restricted-types */
+/* eslint-disable unicorn/no-null -- the API returns null for these fields */
 // Future services will take a similar shape
 // Must export *Config and *GetVideoInfo
 import type { VideoInfo } from './video'
