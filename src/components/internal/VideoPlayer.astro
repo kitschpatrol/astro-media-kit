@@ -4,7 +4,6 @@ import { mediaCrossOrigin } from '../utils/media'
 import FallbackLink from './FallbackLink.astro'
 import Icon from './Icon.astro'
 import { fillLabel } from './labels'
-import NoScript from './NoScript.astro'
 import { labels } from './theme'
 import VideoControls from './VideoControls.astro'
 import VideoError from './VideoError.astro'
@@ -180,7 +179,7 @@ const embedService =
 		</video-player>
 	)}
 	{noscriptSources.length > 0 && (
-		<NoScript>
+		<noscript>
 			{/* eslint-disable-next-line astro/jsx-a11y/media-has-caption -- its tracks are the service's, where it has any */}
 			<video {...mediaAttributes} controls style={containerStyle}>
 				{noscriptSources.map((source) => (
@@ -191,7 +190,7 @@ const embedService =
 				))}
 				{labels.unsupportedVideo}
 			</video>
-		</NoScript>
+		</noscript>
 	)}
 	{embedService !== undefined && (
 		<FallbackLink
