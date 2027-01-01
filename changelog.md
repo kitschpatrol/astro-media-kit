@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
-## [Unreleased]
+## [0.13.0] - 2026-12-31
 
 ### Changed
 
@@ -32,6 +32,9 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 - Test video display sizes, and type-check Apple Photos and tldraw imports in a consumer project.
 - Retry a failed Playwright browser install once in CI, and raise the job timeout to 60 minutes ([#5](https://github.com/kitschpatrol/astro-media-kit/pull/5)).
 - Upload failure screenshots from failed CI runs, along with any opaque frames the lightbox paint test catches ([#5](https://github.com/kitschpatrol/astro-media-kit/pull/5)). Limit the test step to 40 minutes so that stalled runs upload them too.
+- Report each opaque frame in the lightbox paint test by its index and whether the lightbox was opening, open, or closing ([#5](https://github.com/kitschpatrol/astro-media-kit/pull/5)).
+- Stop stalled `apt-get` and `dpkg` processes and finish configuring pending packages before retrying the Playwright browser install on Linux CI.
+- Extend the MIT license’s copyright notice through 2027.
 
 ## [0.12.0] - 2026-12-04
 
@@ -697,4 +700,4 @@ No notable changes.
 [0.11.1]: https://github.com/kitschpatrol/astro-media-kit/compare/v0.11.0...v0.11.1
 [0.11.2]: https://github.com/kitschpatrol/astro-media-kit/compare/v0.11.1...v0.11.2
 [0.12.0]: https://github.com/kitschpatrol/astro-media-kit/compare/v0.11.2...v0.12.0
-[Unreleased]: https://github.com/kitschpatrol/astro-media-kit/compare/v0.12.0...HEAD
+[0.13.0]: https://github.com/kitschpatrol/astro-media-kit/compare/v0.12.0...v0.13.0
