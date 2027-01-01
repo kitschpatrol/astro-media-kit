@@ -23,7 +23,7 @@
 		"@astrojs/starlight": "^0.43.4",
 		"@types/node": "~24.13.6",
 		"astro": "^7.5.5",
-		"astro-mdx-kit": "~0.8.1",
+		"astro-mdx-kit": "~0.8.2",
 		"astro-media-kit": "link:..",
 		"poptab": "^1.2.4",
 		"sharp": "^0.35.6",
