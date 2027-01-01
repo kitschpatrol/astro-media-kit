@@ -306,8 +306,8 @@ importers:
         specifier: ^7.5.5
         version: 7.5.5(@astrojs/markdown-remark@7.4.0(supports-color@9.4.0))(@types/node@24.13.6)(@typescript-eslint/types@8.79.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       astro-mdx-kit:
-        specifier: ~0.8.1
-        version: 0.8.1(@types/unist@3.0.3)(astro@7.5.5(@astrojs/markdown-remark@7.4.0(supports-color@9.4.0))(@types/node@24.13.6)(@typescript-eslint/types@8.79.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(remark-parse@11.0.0(supports-color@9.4.0))(supports-color@9.4.0)
+        specifier: ~0.8.2
+        version: 0.8.2(@types/unist@3.0.3)(astro@7.5.5(@astrojs/markdown-remark@7.4.0(supports-color@9.4.0))(@types/node@24.13.6)(@typescript-eslint/types@8.79.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(remark-parse@11.0.0(supports-color@9.4.0))(supports-color@9.4.0)
       astro-media-kit:
         specifier: link:..
         version: link:..
@@ -339,8 +339,8 @@ importers:
         specifier: ^7.5.5
         version: 7.5.5(@astrojs/markdown-remark@7.4.0(supports-color@9.4.0))(@types/node@24.13.6)(@typescript-eslint/types@8.79.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       astro-mdx-kit:
-        specifier: ~0.8.1
-        version: 0.8.1(@types/unist@3.0.3)(astro@7.5.5(@astrojs/markdown-remark@7.4.0(supports-color@9.4.0))(@types/node@24.13.6)(@typescript-eslint/types@8.79.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(remark-parse@11.0.0(supports-color@9.4.0))(supports-color@9.4.0)
+        specifier: ~0.8.2
+        version: 0.8.2(@types/unist@3.0.3)(astro@7.5.5(@astrojs/markdown-remark@7.4.0(supports-color@9.4.0))(@types/node@24.13.6)(@typescript-eslint/types@8.79.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(remark-parse@11.0.0(supports-color@9.4.0))(supports-color@9.4.0)
       astro-media-kit:
         specifier: link:..
         version: link:..
@@ -3738,11 +3738,11 @@ packages:
     peerDependencies:
       astro: ^4.0.0-beta || ^5.0.0-beta || ^3.3.0 || ^6.0.0-beta || ^7.0.0
 
-  astro-mdx-kit@0.8.1:
-    resolution: {integrity: sha512-KrjxmJNG/e8EmO2+Dc/9eLLXyAw7z2q57sNouS63H7j02WlfyOiojKYsC2GijsyydXMOh0p6sokg3NIaxC8fhA==}
+  astro-mdx-kit@0.8.2:
+    resolution: {integrity: sha512-vW4yRSYxYzV4kWUbloNx2qZ4t8YSQDZNkYpdz+y2JpWEFUbwLlvanqYX/XzWbDeAEtMws5NUB3IY24TRvDdOOw==}
     engines: {node: ^24.16.0 || >=26.3.0}
     peerDependencies:
-      astro: ^7.4.7
+      astro: ^7.5.0
     peerDependenciesMeta:
       astro:
         optional: true
@@ -11721,14 +11721,14 @@ snapshots:
       rehype-expressive-code: 0.44.4
       url-extras: 0.1.0
 
-  astro-mdx-kit@0.8.1(@types/unist@3.0.3)(astro@7.5.5(@astrojs/markdown-remark@7.4.0(supports-color@9.4.0))(@types/node@24.13.6)(@typescript-eslint/types@8.79.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(remark-parse@11.0.0(supports-color@9.4.0))(supports-color@9.4.0):
+  astro-mdx-kit@0.8.2(@types/unist@3.0.3)(astro@7.5.5(@astrojs/markdown-remark@7.4.0(supports-color@9.4.0))(@types/node@24.13.6)(@typescript-eslint/types@8.79.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(remark-parse@11.0.0(supports-color@9.4.0))(supports-color@9.4.0):
     dependencies:
       '@astrojs/markdown-remark': 7.4.0(supports-color@9.4.0)
-      '@astrojs/markdown-satteri': 0.4.10
+      '@astrojs/markdown-satteri': 0.5.1
       '@types/mdast': 4.0.4
       hast-util-from-html: 2.1.0
       hast-util-to-html: 9.0.7
-      lognow: 0.8.10
+      lognow: 0.9.1
       mdast-util-directive: 3.2.1(supports-color@9.4.0)
       mdast-util-mdx-jsx: 3.2.2(supports-color@9.4.0)
       mdast-util-mdxjs-esm: 2.0.1(supports-color@9.4.0)
