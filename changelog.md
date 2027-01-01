@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** Require Astro `^7.5.5`, which escapes `<` in attribute values. The `<noscript>` fallbacks for audio, video, and embeds now rely on it.
+- **Breaking:** Require `@kitschpatrol/unplugin-aphex` `^0.5.0` for Apple Photos imports. It no longer installs esbuild, so pnpm has no install script to approve.
+- Point the generated types for `~aphex/` and `.tldr` imports at each plugin’s public `/client` types instead of copying them.
+
+### Fixed
+
+- Reserve the correct aspect ratio for local files and direct video URLs with non-square pixels.
+
+### Documentation
+
+- Remove the esbuild approval step from the Apple Photos setup instructions.
+
+### Maintenance
+
+- Raise the minimum versions to Video.js `10.10.0`, `@mux/ts` `16.8.0`, `@astrojs/compiler-rs` `0.6.0`, `@oscnord/get-video-resolution` `2.6.2`, and `exiftool-vendored` `39.6.0`.
+- Refresh development dependencies, including Astro, `@kitschpatrol/shared-config`, and `chagent`.
+- Update pnpm to `12.31.0` and refresh the workspace’s dependency overrides and release-age exemptions.
+- Verify release tags against the default branch with `git merge-base`, and update `github-action-release-changelog` to `3.0.1`.
+- Test video display sizes, and type-check Apple Photos and tldraw imports in a consumer project.
+- Retry a failed Playwright browser install once in CI, and raise the job timeout to 60 minutes ([#5](https://github.com/kitschpatrol/astro-media-kit/pull/5)).
+- Upload failure screenshots from failed CI runs, along with any opaque frames the lightbox paint test catches ([#5](https://github.com/kitschpatrol/astro-media-kit/pull/5)). Limit the test step to 40 minutes so that stalled runs upload them too.
+
 ## [0.12.0] - 2026-12-04
 
 ### Changed
@@ -671,3 +697,4 @@ No notable changes.
 [0.11.1]: https://github.com/kitschpatrol/astro-media-kit/compare/v0.11.0...v0.11.1
 [0.11.2]: https://github.com/kitschpatrol/astro-media-kit/compare/v0.11.1...v0.11.2
 [0.12.0]: https://github.com/kitschpatrol/astro-media-kit/compare/v0.11.2...v0.12.0
+[Unreleased]: https://github.com/kitschpatrol/astro-media-kit/compare/v0.12.0...HEAD
