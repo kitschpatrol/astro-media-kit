@@ -50,6 +50,14 @@ jobs:
         timeout-minutes: 10
         run: pnpm exec playwright install --with-deps chromium firefox ${{ runner.os != 'Windows' && 'webkit' || '' }}
 
+      # Playwright runs apt as root, so the runner can't stop it on a timeout. Left
+      # running, it holds the lock that the retry needs.
+      - name: Stop a stalled apt
+        if: steps.install-browsers.outcome == 'failure' && runner.os == 'Linux'
+        run: |
+          sudo pkill -KILL -x 'apt-get|dpkg' || true
+          sudo dpkg --configure -a
+
       - name: Retry installing Playwright browsers
         if: steps.install-browsers.outcome == 'failure'
         timeout-minutes: 10
